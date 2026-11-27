@@ -1,26 +1,31 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm'
+import {
+  TypeOrmModule,
+  TypeOrmModuleOptions,
+} from '@nestjs/typeorm';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
-import { Employee } from './entities/employee.entity';
-import { Position } from './entities/position.entity';
-import { Skill } from './entities/skill.entity';
-import { PositionSkill } from './entities/position-skill.entity';
-import { SkillAssessment } from './entities/skill-assessment.entity';
-import { TrainingProgram } from './entities/training-program.entity';
-import { TrainingSkill } from './entities/training-skill.entity';
-import { TrainingRecommendation } from './entities/training-recommendation.entity';
-import { UserAccount } from './entities/user-account.entity';
+// Feature modules
+import { AuthModule } from './modules/auth/auth.module';
+import { EmployeesModule } from './modules/employees/employees.module';
+import { PositionsModule } from './modules/positions/positions.module';
+import { SkillsModule } from './modules/skills/skills.module';
+import { PositionSkillsModule } from './modules/position-skills/position-skills.module';
+import { SkillAssessmentsModule } from './modules/skill-assessments/skill-assessments.module';
+import { TrainingProgramsModule } from './modules/training-programs/training-programs.module';
+import { TrainingSkillsModule } from './modules/training-skills/training-skills.module';
+import { TrainingRecommendationsModule } from './modules/training-recommendations/training-recommendations.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-  
+
+    // Main MySQL connection
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -45,22 +50,27 @@ import { UserAccount } from './entities/user-account.entity';
         charset: 'utf8mb4',
 
         autoLoadEntities: true,
+
         synchronize: false,
       }),
     }),
-    TypeOrmModule.forFeature([
-      Employee,
-      Position,
-      Skill,
-      PositionSkill,
-      SkillAssessment,
-      TrainingProgram,
-      TrainingSkill,
-      TrainingRecommendation,
-      UserAccount,
-    ]),
+
+    // Authentication
+    AuthModule,
+
+    // System features
+    EmployeesModule,
+    PositionsModule,
+    SkillsModule,
+    PositionSkillsModule,
+    SkillAssessmentsModule,
+    TrainingProgramsModule,
+    TrainingSkillsModule,
+    TrainingRecommendationsModule,
   ],
+
   controllers: [AppController],
+
   providers: [AppService],
 })
 export class AppModule {}
