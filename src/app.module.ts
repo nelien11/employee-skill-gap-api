@@ -5,6 +5,16 @@ import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm'
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
+import { Employee } from './entities/employee.entity';
+import { Position } from './entities/position.entity';
+import { Skill } from './entities/skill.entity';
+import { PositionSkill } from './entities/position-skill.entity';
+import { SkillAssessment } from './entities/skill-assessment.entity';
+import { TrainingProgram } from './entities/training-program.entity';
+import { TrainingSkill } from './entities/training-skill.entity';
+import { TrainingRecommendation } from './entities/training-recommendation.entity';
+import { UserAccount } from './entities/user-account.entity';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -38,6 +48,17 @@ import { AppService } from './app.service';
         synchronize: false,
       }),
     }),
+    TypeOrmModule.forFeature([
+      Employee,
+      Position,
+      Skill,
+      PositionSkill,
+      SkillAssessment,
+      TrainingProgram,
+      TrainingSkill,
+      TrainingRecommendation,
+      UserAccount,
+    ]),
   ],
   controllers: [AppController],
   providers: [AppService],
